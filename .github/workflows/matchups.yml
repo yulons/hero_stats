@@ -1,6 +1,7 @@
 name: Matchup matrix
 
-# Rebuilds the matchup matrix from ~2,000 /publicMatches pages (the last 14
+# Rebuilds the matchup matrix from ~2,600 /publicMatches pages (2,000 fell
+# short of the sample check in event weeks, when fewer matches are ranked) (the last 14
 # days, 3 rank brackets) and publishes it sealed as data/hero_matchups.bin
 # (secret PACK_KEY). Takes 35-60 minutes; OpenDota's free tier allows ~3,000
 # calls a day per IP, so once a week is plenty.
@@ -29,6 +30,7 @@ jobs:
       - name: Build matrix
         run: >
           python3 scripts/build_matchup_matrix.py
+          --pages 2600
           --out build/hero_matchups.json
           --hero-stats data/heroStats.json
           --cache build/matchup_pages

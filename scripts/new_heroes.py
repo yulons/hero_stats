@@ -9,7 +9,8 @@ data/manifest.json is what the app reads to know which online data is newer
 than its bundle:
 
     {"heroes": [ids Valve lists], "updated": "...",
-     "game_text": {"<lang>": {"sha256": <plain JSON hash>, "built": "..."}},
+     "game_text": {"<lang>": {"sha256": <plain JSON hash>, "built": <the pack's
+                   _built>, "counts": {"heroes": n, "abilities": n, "items": n}}},
      "art": [hero ids with data/heroes/{portraits,renders}/<id>.webp],
      "threat_tags": {"sha256": ...}}
 
@@ -98,10 +99,24 @@ def seal_text():
     manifest = load_manifest()
     text = manifest.setdefault('game_text', {})
     os.makedirs(os.path.join(DATA, 'game_text'), exist_ok=True)
+    with open(os.path.join(DATA, 'heroStats.json')) as f:
+        hero_count = len(json.load(f))
     for lang in LANGS:
         source = os.path.join(WORK, 'data_src', 'game_text', f'{lang}.json')
         if not os.path.exists(source):
             sys.exit(f'{source} missing; game text build failed')
+        with open(source, encoding='utf-8') as f:
+            pack = json.load(f)
+        counts = {k: len(pack.get(k) or {}) for k in ('heroes', 'abilities', 'items')}
+        # A run Valve throttled partway writes a thin pack; never publish one
+        # thinner than the last (the app also refuses a pack with fewer
+        # heroes than its bundle).
+        floor = text.get(lang, {}).get('counts', {})
+        if lang != 'en' and counts['heroes'] < hero_count:
+            sys.exit(f'{lang}: {counts["heroes"]} heroes, heroStats has {hero_count}; keeping the previous pack')
+        thin = [k for k in counts if counts[k] < floor.get(k, 0) * 0.97]
+        if thin:
+            sys.exit(f'{lang}: {counts} is thinner than the last build {floor}; keeping the previous pack')
         digest = sha256(source)
         target = os.path.join(DATA, 'game_text', f'{lang}.bin')
         if text.get(lang, {}).get('sha256') == digest and os.path.exists(target):
@@ -109,7 +124,7 @@ def seal_text():
             continue
         subprocess.run([sys.executable, os.path.join(ROOT, 'scripts', 'seal_pack.py'), source, target],
                        check=True)
-        text[lang] = {'sha256': digest, 'built': now()}
+        text[lang] = {'sha256': digest, 'built': pack.get('_built') or now(), 'counts': counts}
     save_manifest(manifest)
 
 
