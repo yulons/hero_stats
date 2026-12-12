@@ -1,0 +1,100 @@
+name: New hero
+
+# Daily: compares Valve's hero list with data/manifest.json. When Valve has
+# released a hero (or on a manual run with "force"), builds what the Dota Forge
+# app would otherwise only get in its next release:
+#   - Valve's text in en/vi/ru/ja/zh, sealed (data/game_text/<lang>.bin)
+#   - the hero's portrait and render (data/heroes/{portraits,renders}/<id>.webp)
+#   - a damage tag in data/hero_threat_tags.json (scripts/auto_threat_tags.py)
+#   - data/manifest.json, which the app reads to see what is newer
+# and starts the matchup matrix so the hero is in it within the hour.
+on:
+  schedule:
+    - cron: '41 6 * * *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Rebuild game text and art even with no new hero (e.g. after a patch)
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: data-commit
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install cryptography pillow
+      - name: Detect
+        id: detect
+        run: python3 scripts/new_heroes.py detect
+        env:
+          FORCE: ${{ inputs.force }}
+      - name: Fetch dotaconstants
+        if: steps.detect.outputs.run == 'true'
+        run: |
+          mkdir -p work/assets/data
+          base=https://raw.githubusercontent.com/odota/dotaconstants/master/build
+          curl -fsS "$base/abilities.json" -o work/assets/data/dotaconstants_abilities.json
+          curl -fsS "$base/hero_abilities.json" -o work/assets/data/dotaconstants_hero_abilities.json
+      - name: Game text
+        if: steps.detect.outputs.run == 'true'
+        run: |
+          DATA_ROOT=work python3 scripts/build_game_text.py
+          python3 scripts/new_heroes.py seal-text
+        env:
+          PACK_KEY: ${{ secrets.PACK_KEY }}
+      - name: Art
+        if: steps.detect.outputs.run == 'true'
+        run: |
+          DATA_ROOT=work/art python3 scripts/build_hero_portraits.py
+          DATA_ROOT=work/art python3 scripts/build_hero_renders.py
+          mkdir -p data/heroes/portraits data/heroes/renders
+          cp work/art/assets/heroes/portraits/*.webp data/heroes/portraits/ 2>/dev/null || true
+          cp work/art/assets/heroes/renders/*.webp data/heroes/renders/ 2>/dev/null || true
+      - name: Threat tags
+        if: steps.detect.outputs.run == 'true'
+        run: python3 scripts/auto_threat_tags.py work/assets/data
+      - name: Manifest
+        if: steps.detect.outputs.run == 'true'
+        run: python3 scripts/new_heroes.py manifest
+      - name: Commit
+        if: steps.detect.outputs.run == 'true'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/manifest.json data/game_text data/heroes data/hero_threat_tags.json
+          if git diff --cached --quiet; then
+            echo 'No change'
+            exit 0
+          fi
+          new='${{ steps.detect.outputs.new }}'
+          git commit -m "New hero data${new:+ (heroes $new)} $(date -u +%Y-%m-%dT%H:%MZ)"
+          if ! git pull --rebase; then
+            git rebase --abort
+            echo 'Another run pushed first; the next run retries'
+            exit 1
+          fi
+          git push
+      - name: Purge jsDelivr
+        if: steps.detect.outputs.run == 'true'
+        run: |
+          for path in data/manifest.json data/hero_threat_tags.json data/game_text/en.bin data/game_text/vi.bin data/game_text/ru.bin data/game_text/ja.bin data/game_text/zh.bin; do
+            curl -fsS "https://purge.jsdelivr.net/gh/yulons/hero_stats@main/$path" > /dev/null || echo "purge failed: $path"
+          done
+      - name: Start the matchup matrix
+        if: steps.detect.outputs.new != ''
+        run: gh workflow run matchups.yml
+        env:
+          GH_TOKEN: ${{ github.token }}

@@ -1,0 +1,942 @@
+{
+ "_about": "Reviewed by hand from scripts/build_threat_tag_candidates.py. One entry per hero id; tags in display order, the first is the headline. Each tag names the ability it comes from; test/hero_threat_tags_test.dart checks it against the bundled dotaconstants. Heroes with no special mechanic carry one damage tag; a damage tag may also sit beside a mechanic when the damage is the bigger threat (Invoker) or the mechanic needs its own answer (Slark), (magic_damage, physical_damage, mixed_damage) with no ability: magic_damage is checked against the hero's ability dmg_type; physical and mixed are a reviewed judgement.",
+ "heroes": {
+  "1": [
+   {
+    "tag": "physical_damage"
+   },
+   {
+    "tag": "escape",
+    "ability": "antimage_blink"
+   },
+   {
+    "tag": "passive_break",
+    "ability": "antimage_mana_break"
+   }
+  ],
+  "2": [
+   {
+    "tag": "pierce_bkb",
+    "ability": "axe_berserkers_call"
+   }
+  ],
+  "3": [
+   {
+    "tag": "pierce_bkb",
+    "ability": "bane_fiends_grip"
+   }
+  ],
+  "4": [
+   {
+    "tag": "pierce_bkb",
+    "ability": "bloodseeker_rupture"
+   }
+  ],
+  "5": [
+   {
+    "tag": "magic_damage"
+   }
+  ],
+  "6": [
+   {
+    "tag": "physical_damage"
+   }
+  ],
+  "7": [
+   {
+    "tag": "magic_damage"
+   }
+  ],
+  "8": [
+   {
+    "tag": "pierce_bkb",
+    "ability": "juggernaut_omni_slash"
+   },
+   {
+    "tag": "sustain",
+    "ability": "juggernaut_healing_ward"
+   }
+  ],
+  "9": [
+   {
+    "tag": "invisibility",
+    "ability": "mirana_invis"
+   },
+   {
+    "tag": "escape",
+    "ability": "mirana_leap"
+   }
+  ],
+  "10": [
+   {
+    "tag": "physical_damage"
+   },
+   {
+    "tag": "escape",
+    "ability": "morphling_waveform"
+   }
+  ],
+  "11": [
+   {
+    "tag": "mixed_damage"
+   }
+  ],
+  "12": [
+   {
+    "tag": "illusions",
+    "ability": "phantom_lancer_juxtapose"
+   },
+   {
+    "tag": "evasion",
+    "ability": "phantom_lancer_phantom_edge"
+   },
+   {
+    "tag": "escape",
+    "ability": "phantom_lancer_doppelwalk"
+   }
+  ],
+  "13": [
+   {
+    "tag": "magic_damage"
+   },
+   {
+    "tag": "disable_heavy",
+    "ability": "puck_waning_rift"
+   },
+   {
+    "tag": "disable_heavy",
+    "ability": "puck_dream_coil"
+   },
+   {
+    "tag": "escape",
+    "ability": "puck_phase_shift"
+   }
+  ],
+  "14": [
+   {
+    "tag": "pierce_bkb",
+    "ability": "pudge_dismember"
+   }
+  ],
+  "15": [
+   {
+    "tag": "physical_damage"
+   }
+  ],
+  "16": [
+   {
+    "tag": "invisibility",
+    "ability": "sandking_sand_storm"
+   }
+  ],
+  "17": [
+   {
+    "tag": "magic_damage"
+   },
+   {
+    "tag": "escape",
+    "ability": "storm_spirit_ball_lightning"
+   }
+  ],
+  "18": [
+   {
+    "tag": "physical_damage"
+   }
+  ],
+  "19": [
+   {
+    "tag": "physical_damage"
+   }
+  ],
+  "20": [
+   {
+    "tag": "magic_damage"
+   }
+  ],
+  "21": [
+   {
+    "tag": "evasion",
+    "ability": "windrunner_windrun"
+   },
+   {
+    "tag": "escape",
+    "ability": "windrunner_windrun"
+   }
+  ],
+  "22": [
+   {
+    "tag": "magic_damage"
+   }
+  ],
+  "23": [
+   {
+    "tag": "physical_damage"
+   },
+   {
+    "tag": "disable_heavy",
+    "ability": "kunkka_torrent"
+   },
+   {
+    "tag": "disable_heavy",
+    "ability": "kunkka_ghostship"
+   }
+  ],
+  "25": [
+   {
+    "tag": "magic_damage"
+   }
+  ],
+  "26": [
+   {
+    "tag": "magic_damage"
+   },
+   {
+    "tag": "disable_heavy",
+    "ability": "lion_impale"
+   },
+   {
+    "tag": "disable_heavy",
+    "ability": "lion_voodoo"
+   }
+  ],
+  "27": [
+   {
+    "tag": "summons",
+    "ability": "shadow_shaman_mass_serpent_ward"
+   },
+   {
+    "tag": "disable_heavy",
+    "ability": "shadow_shaman_voodoo"
+   },
+   {
+    "tag": "disable_heavy",
+    "ability": "shadow_shaman_shackles"
+   }
+  ],
+  "28": [
+   {
+    "tag": "physical_damage"
+   }
+  ],
+  "29": [
+   {
+    "tag": "magic_damage"
+   }
+  ],
+  "30": [
+   {
+    "tag": "sustain",
+    "ability": "witch_doctor_voodoo_restoration"
+   }
+  ],
+  "31": [
+   {
+    "tag": "magic_damage"
+   }
+  ],
+  "32": [
+   {
+    "tag": "invisibility",
+    "ability": "riki_backstab"
+   },
+   {
+    "tag": "pierce_bkb",
+    "ability": "riki_tricks_of_the_trade"
+   }
+  ],
+  "33": [
+   {
+    "tag": "pierce_bkb",
+    "ability": "enigma_black_hole"
+   },
+   {
+    "tag": "summons",
+    "ability": "enigma_demonic_conversion"
+   }
+  ],
+  "34": [
+   {
+    "tag": "magic_damage"
+   }
+  ],
+  "35": [
+   {
+    "tag": "physical_damage"
+   }
+  ],
+  "36": [
+   {
+    "tag": "sustain",
+    "ability": "necrolyte_death_pulse"
+   }
+  ],
+  "37": [
+   {
+    "tag": "summons",
+    "ability": "warlock_eldritch_summoning"
+   },
+   {
+    "tag": "pierce_bkb",
+    "ability": "warlock_rain_of_chaos"
+   }
+  ],
+  "38": [
+   {
+    "tag": "pierce_bkb",
+    "ability": "beastmaster_primal_roar"
+   },
+   {
+    "tag": "summons",
+    "ability": "beastmaster_summon_raptor"
+   }
+  ],
+  "39": [
+   {
+    "tag": "pierce_bkb",
+    "ability": "queenofpain_sonic_wave"
+   },
+   {
+    "tag": "escape",
+    "ability": "queenofpain_blink"
+   }
+  ],
+  "40": [
+   {
+    "tag": "summons",
+    "ability": "venomancer_plague_ward"
+   }
+  ],
+  "41": [
+   {
+    "tag": "pierce_bkb",
+    "ability": "faceless_void_chronosphere"
+   },
+   {
+    "tag": "escape",
+    "ability": "faceless_void_time_walk"
+   }
+  ],
+  "42": [
+   {
+    "tag": "sustain",
+    "ability": "skeleton_king_vampiric_spirit"
+   }
+  ],
+  "43": [
+   {
+    "tag": "mixed_damage"
+   }
+  ],
+  "44": [
+   {
+    "tag": "evasion",
+    "ability": "phantom_assassin_immaterial"
+   },
+   {
+    "tag": "passive_break",
+    "ability": "phantom_assassin_coup_de_grace"
+   }
+  ],
+  "45": [
+   {
+    "tag": "magic_damage"
+   }
+  ],
+  "46": [
+   {
+    "tag": "invisibility",
+    "ability": "templar_assassin_meld"
+   }
+  ],
+  "47": [
+   {
+    "tag": "pierce_bkb",
+    "ability": "viper_viper_strike"
+   }
+  ],
+  "48": [
+   {
+    "tag": "physical_damage"
+   }
+  ],
+  "49": [
+   {
+    "tag": "physical_damage"
+   }
+  ],
+  "50": [
+   {
+    "tag": "sustain",
+    "ability": "dazzle_shadow_wave"
+   }
+  ],
+  "51": [
+   {
+    "tag": "magic_damage"
+   }
+  ],
+  "52": [
+   {
+    "tag": "magic_damage"
+   }
+  ],
+  "53": [
+   {
+    "tag": "summons",
+    "ability": "furion_force_of_nature"
+   }
+  ],
+  "54": [
+   {
+    "tag": "sustain",
+    "ability": "life_stealer_feast"
+   }
+  ],
+  "55": [
+   {
+    "tag": "magic_damage"
+   },
+   {
+    "tag": "escape",
+    "ability": "dark_seer_surge"
+   }
+  ],
+  "56": [
+   {
+    "tag": "invisibility",
+    "ability": "clinkz_wind_walk"
+   },
+   {
+    "tag": "summons",
+    "ability": "clinkz_burning_army"
+   }
+  ],
+  "57": [
+   {
+    "tag": "sustain",
+    "ability": "omniknight_purification"
+   }
+  ],
+  "58": [
+   {
+    "tag": "sustain",
+    "ability": "enchantress_natures_attendants"
+   }
+  ],
+  "59": [
+   {
+    "tag": "sustain",
+    "ability": "huskar_berserkers_blood"
+   },
+   {
+    "tag": "pierce_bkb",
+    "ability": "huskar_life_break"
+   }
+  ],
+  "60": [
+   {
+    "tag": "physical_damage"
+   }
+  ],
+  "61": [
+   {
+    "tag": "summons",
+    "ability": "broodmother_spawn_spiderlings"
+   },
+   {
+    "tag": "sustain",
+    "ability": "broodmother_insatiable_hunger"
+   }
+  ],
+  "62": [
+   {
+    "tag": "invisibility",
+    "ability": "bounty_hunter_wind_walk"
+   }
+  ],
+  "63": [
+   {
+    "tag": "invisibility",
+    "ability": "weaver_shukuchi"
+   },
+   {
+    "tag": "escape",
+    "ability": "weaver_shukuchi"
+   }
+  ],
+  "64": [
+   {
+    "tag": "magic_damage"
+   }
+  ],
+  "65": [
+   {
+    "tag": "pierce_bkb",
+    "ability": "batrider_flaming_lasso"
+   }
+  ],
+  "66": [
+   {
+    "tag": "sustain",
+    "ability": "chen_hand_of_god"
+   }
+  ],
+  "67": [
+   {
+    "tag": "physical_damage"
+   }
+  ],
+  "68": [
+   {
+    "tag": "pierce_bkb",
+    "ability": "ancient_apparition_ice_blast"
+   }
+  ],
+  "69": [
+   {
+    "tag": "pierce_bkb",
+    "ability": "doom_bringer_doom"
+   }
+  ],
+  "70": [
+   {
+    "tag": "physical_damage"
+   }
+  ],
+  "71": [
+   {
+    "tag": "pierce_bkb",
+    "ability": "spirit_breaker_nether_strike"
+   }
+  ],
+  "72": [
+   {
+    "tag": "physical_damage"
+   }
+  ],
+  "73": [
+   {
+    "tag": "sustain",
+    "ability": "alchemist_chemical_rage"
+   }
+  ],
+  "74": [
+   {
+    "tag": "magic_damage"
+   },
+   {
+    "tag": "invisibility",
+    "ability": "invoker_ghost_walk"
+   }
+  ],
+  "75": [
+   {
+    "tag": "pierce_bkb",
+    "ability": "silencer_global_silence"
+   }
+  ],
+  "76": [
+   {
+    "tag": "magic_damage"
+   }
+  ],
+  "77": [
+   {
+    "tag": "summons",
+    "ability": "lycan_summon_wolves"
+   }
+  ],
+  "78": [
+   {
+    "tag": "evasion",
+    "ability": "brewmaster_drunken_brawler"
+   }
+  ],
+  "79": [
+   {
+    "tag": "magic_damage"
+   }
+  ],
+  "80": [
+   {
+    "tag": "summons",
+    "ability": "lone_druid_spirit_bear"
+   }
+  ],
+  "81": [
+   {
+    "tag": "illusions",
+    "ability": "chaos_knight_phantasm"
+   },
+   {
+    "tag": "sustain",
+    "ability": "chaos_knight_chaos_strike"
+   }
+  ],
+  "82": [
+   {
+    "tag": "illusions",
+    "ability": "meepo_divided_we_stand"
+   },
+   {
+    "tag": "escape",
+    "ability": "meepo_poof"
+   }
+  ],
+  "83": [
+   {
+    "tag": "pierce_bkb",
+    "ability": "treant_overgrowth"
+   },
+   {
+    "tag": "invisibility",
+    "ability": "treant_natures_guise"
+   },
+   {
+    "tag": "sustain",
+    "ability": "treant_living_armor"
+   }
+  ],
+  "84": [
+   {
+    "tag": "magic_damage"
+   }
+  ],
+  "85": [
+   {
+    "tag": "summons",
+    "ability": "undying_tombstone"
+   },
+   {
+    "tag": "sustain",
+    "ability": "undying_soul_rip"
+   }
+  ],
+  "86": [
+   {
+    "tag": "magic_damage"
+   }
+  ],
+  "87": [
+   {
+    "tag": "magic_damage"
+   },
+   {
+    "tag": "disable_heavy",
+    "ability": "disruptor_kinetic_field"
+   },
+   {
+    "tag": "disable_heavy",
+    "ability": "disruptor_static_storm"
+   }
+  ],
+  "88": [
+   {
+    "tag": "invisibility",
+    "ability": "nyx_assassin_vendetta"
+   }
+  ],
+  "89": [
+   {
+    "tag": "illusions",
+    "ability": "naga_siren_mirror_image"
+   },
+   {
+    "tag": "evasion",
+    "ability": "naga_siren_eelskin"
+   },
+   {
+    "tag": "disable_heavy",
+    "ability": "naga_siren_ensnare"
+   },
+   {
+    "tag": "disable_heavy",
+    "ability": "naga_siren_song_of_the_siren"
+   }
+  ],
+  "90": [
+   {
+    "tag": "magic_damage"
+   }
+  ],
+  "91": [
+   {
+    "tag": "sustain",
+    "ability": "wisp_tether"
+   }
+  ],
+  "92": [
+   {
+    "tag": "summons",
+    "ability": "visage_summon_familiars"
+   }
+  ],
+  "93": [
+   {
+    "tag": "sustain",
+    "ability": "slark_shadow_dance"
+   },
+   {
+    "tag": "physical_damage"
+   },
+   {
+    "tag": "escape",
+    "ability": "slark_shadow_dance"
+   }
+  ],
+  "94": [
+   {
+    "tag": "pierce_bkb",
+    "ability": "medusa_stone_gaze"
+   }
+  ],
+  "95": [
+   {
+    "tag": "physical_damage"
+   }
+  ],
+  "96": [
+   {
+    "tag": "magic_damage"
+   }
+  ],
+  "97": [
+   {
+    "tag": "pierce_bkb",
+    "ability": "magnataur_reverse_polarity"
+   }
+  ],
+  "98": [
+   {
+    "tag": "sustain",
+    "ability": "shredder_reactive_armor"
+   }
+  ],
+  "99": [
+   {
+    "tag": "physical_damage"
+   },
+   {
+    "tag": "passive_break",
+    "ability": "bristleback_bristleback"
+   }
+  ],
+  "100": [
+   {
+    "tag": "pierce_bkb",
+    "ability": "tusk_walrus_punch"
+   }
+  ],
+  "101": [
+   {
+    "tag": "magic_damage"
+   }
+  ],
+  "102": [
+   {
+    "tag": "sustain",
+    "ability": "abaddon_borrowed_time"
+   }
+  ],
+  "103": [
+   {
+    "tag": "pierce_bkb",
+    "ability": "elder_titan_earth_splitter"
+   }
+  ],
+  "104": [
+   {
+    "tag": "pierce_bkb",
+    "ability": "legion_commander_duel"
+   },
+   {
+    "tag": "sustain",
+    "ability": "legion_commander_moment_of_courage"
+   }
+  ],
+  "105": [
+   {
+    "tag": "magic_damage"
+   }
+  ],
+  "106": [
+   {
+    "tag": "mixed_damage"
+   },
+   {
+    "tag": "escape",
+    "ability": "ember_spirit_fire_remnant"
+   }
+  ],
+  "107": [
+   {
+    "tag": "magic_damage"
+   },
+   {
+    "tag": "disable_heavy",
+    "ability": "earth_spirit_rolling_boulder"
+   },
+   {
+    "tag": "disable_heavy",
+    "ability": "earth_spirit_geomagnetic_grip"
+   }
+  ],
+  "108": [
+   {
+    "tag": "magic_damage"
+   }
+  ],
+  "109": [
+   {
+    "tag": "illusions",
+    "ability": "terrorblade_conjure_image"
+   }
+  ],
+  "110": [
+   {
+    "tag": "pierce_bkb",
+    "ability": "phoenix_supernova"
+   }
+  ],
+  "111": [
+   {
+    "tag": "sustain",
+    "ability": "oracle_false_promise"
+   },
+   {
+    "tag": "disable_heavy",
+    "ability": "oracle_fortunes_end"
+   },
+   {
+    "tag": "disable_heavy",
+    "ability": "oracle_fates_edict"
+   }
+  ],
+  "112": [
+   {
+    "tag": "pierce_bkb",
+    "ability": "winter_wyvern_winters_curse"
+   },
+   {
+    "tag": "sustain",
+    "ability": "winter_wyvern_cold_embrace"
+   }
+  ],
+  "113": [
+   {
+    "tag": "evasion",
+    "ability": "arc_warden_magnetic_field"
+   }
+  ],
+  "114": [
+   {
+    "tag": "sustain",
+    "ability": "monkey_king_jingu_mastery"
+   },
+   {
+    "tag": "escape",
+    "ability": "monkey_king_tree_dance"
+   }
+  ],
+  "119": [
+   {
+    "tag": "magic_damage"
+   },
+   {
+    "tag": "disable_heavy",
+    "ability": "dark_willow_bramble_maze"
+   },
+   {
+    "tag": "disable_heavy",
+    "ability": "dark_willow_cursed_crown"
+   }
+  ],
+  "120": [
+   {
+    "tag": "physical_damage"
+   },
+   {
+    "tag": "escape",
+    "ability": "pangolier_swashbuckle"
+   }
+  ],
+  "121": [
+   {
+    "tag": "pierce_bkb",
+    "ability": "grimstroke_soul_chain"
+   }
+  ],
+  "123": [
+   {
+    "tag": "evasion",
+    "ability": "hoodwink_scurry"
+   }
+  ],
+  "126": [
+   {
+    "tag": "magic_damage"
+   },
+   {
+    "tag": "escape",
+    "ability": "void_spirit_astral_step"
+   }
+  ],
+  "128": [
+   {
+    "tag": "magic_damage"
+   }
+  ],
+  "129": [
+   {
+    "tag": "physical_damage"
+   }
+  ],
+  "131": [
+   {
+    "tag": "magic_damage"
+   },
+   {
+    "tag": "escape",
+    "ability": "ringmaster_the_box"
+   }
+  ],
+  "135": [
+   {
+    "tag": "sustain",
+    "ability": "dawnbreaker_luminosity"
+   }
+  ],
+  "136": [
+   {
+    "tag": "physical_damage"
+   }
+  ],
+  "137": [
+   {
+    "tag": "pierce_bkb",
+    "ability": "primal_beast_pulverize"
+   }
+  ],
+  "138": [
+   {
+    "tag": "mixed_damage"
+   }
+  ],
+  "145": [
+   {
+    "tag": "pierce_bkb",
+    "ability": "kez_raptor_dance"
+   }
+  ],
+  "150": [
+   {
+    "tag": "magic_damage"
+   }
+  ],
+  "155": [
+   {
+    "tag": "magic_damage"
+   }
+  ]
+ }
+}

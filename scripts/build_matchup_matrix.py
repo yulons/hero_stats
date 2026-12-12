@@ -34,6 +34,7 @@ Output, compact JSON:
 
 import argparse
 import datetime
+import http.client
 import json
 import os
 import shutil
@@ -91,7 +92,9 @@ def fetch(path):
             if e.code != 429 and e.code < 500:
                 raise
             wait = 60 if e.code == 429 else 5 * (attempt + 1)
-        except (urllib.error.URLError, TimeoutError):
+        # http.client.HTTPException: OpenDota sometimes drops the connection
+        # with no response (RemoteDisconnected).
+        except (urllib.error.URLError, TimeoutError, http.client.HTTPException, ConnectionError):
             wait = 5 * (attempt + 1)
         print(f'  retry in {wait}s: {path}', file=sys.stderr)
         time.sleep(wait)
