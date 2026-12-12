@@ -308,15 +308,37 @@ def ability_notes(a, en_a, report):
     return out
 
 
+_CONSTANTS = None
+
+
+def lacks_constants_desc(name):
+    """True when dotaconstants has no description for ability [name], as for
+    a hero in its first days (Bex & Bogg had none for a week)."""
+    global _CONSTANTS
+    if _CONSTANTS is None:
+        with open(os.path.join(ROOT, 'assets', 'data', 'dotaconstants_abilities.json'),
+                  encoding='utf-8') as f:
+            _CONSTANTS = json.load(f)
+    return not ((_CONSTANTS.get(name) or {}).get('desc') or '').strip()
+
+
 def build_english(data, report):
     """English keeps dotaconstants for everything else; Valve's ability
-    notes are the one thing it doesn't carry."""
+    notes are the one thing it doesn't carry, and its descriptions only for
+    abilities dotaconstants has none for yet."""
     abilities = {}
     for hero in data['en']['heroes'].values():
         for a in hero['abilities'] + hero.get('facet_abilities', []):
+            record = {}
             notes = [n for n in (resolved(n, a, report=report) for n in a.get('notes_loc', [])) if n]
             if notes:
-                abilities[a['name']] = {'notes': notes}
+                record['notes'] = notes
+            if lacks_constants_desc(a['name']):
+                desc = resolved(a.get('desc_loc'), a, report=report)
+                if desc:
+                    record['desc'] = desc
+            if record:
+                abilities[a['name']] = record
     return {'_source': 'dota2.com datafeed; built by scripts/build_game_text.py',
             'abilities': abilities}
 
@@ -351,10 +373,15 @@ def build_language(code, data, report):
                 en_head, head = en_heads.get(sv['name']), clean(sv.get('heading_loc'))
                 if en_head and head and en_head != head:
                     headers[en_head] = head
+            en_desc = resolved(en_a.get('desc_loc'), en_a)
+            desc = keep(resolved(a.get('desc_loc'), a, report=report), en_desc)
+            # Not translated yet and dotaconstants has nothing to fall back
+            # on (a new hero): Valve's English beats "No description".
+            if not desc and lacks_constants_desc(a['name']):
+                desc = en_desc
             record = {
                 'name': clean(a.get('name_loc')),
-                'desc': keep(resolved(a.get('desc_loc'), a, report=report),
-                             resolved(en_a.get('desc_loc'), en_a)),
+                'desc': desc,
                 'lore': keep(clean(a.get('lore_loc')), clean(en_a.get('lore_loc'))),
                 'headers': headers,
                 'notes': ability_notes(a, en_a, report) if code != 'en' else [],
